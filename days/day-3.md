@@ -2,6 +2,8 @@
 
 APIs, an assistant that answers from your facts (RAG), the same assistant as a Python app on your laptop, open models, and the first agent.
 
+🖥️ [Open the slides](https://applied-ai-day3-tech.manjom.workers.dev)
+
 > **Were you here?** Use this page to find a prompt again.
 > **Were you absent?** Do only **Must do** (about 1 hour). Or open this folder in Claude Code and write `/catch-up 3`.
 

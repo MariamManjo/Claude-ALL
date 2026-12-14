@@ -2,6 +2,8 @@
 
 Tools, connectors, Skills, a team of agents in Python (LangChain and LangGraph) with its own screen, and an agent that works every morning.
 
+🖥️ [Open the slides](https://applied-ai-day4-tech.manjom.workers.dev)
+
 > **Were you here?** Use this page to find a prompt again.
 > **Were you absent?** Do only **Must do** (about 1 hour). Or open this folder in Claude Code and write `/catch-up 4`.
 

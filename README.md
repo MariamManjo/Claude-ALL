@@ -16,6 +16,18 @@ Everything here is for beginners. Simple English. Copy, paste, try.
 | 🌍 Put it online | [7 · Online](handbook/7-online.md) |
 | 🔗 Find more | [8 · Links](handbook/8-links.md) |
 
+## The course
+
+| Day | Slides | Labs and prompts |
+|---|---|---|
+| **1** · From AI to Claude | 🖥️ [Slides](https://applied-ai-day1-tech.manjom.workers.dev) | 📅 [Day 1](days/day-1.md) |
+| **2** · Vibe coding and your own website | 🖥️ [Slides](https://applied-ai-day2-tech.manjom.workers.dev) | 📅 [Day 2](days/day-2.md) |
+| **3** · Connect your app to the world | 🖥️ [Slides](https://applied-ai-day3-tech.manjom.workers.dev) | 📅 [Day 3](days/day-3.md) |
+| **4** · Your own team of agents | 🖥️ [Slides](https://applied-ai-day4-tech.manjom.workers.dev) | 📅 [Day 4](days/day-4.md) |
+| **5** · Put it online, test it, show it | 🖥️ [Slides](https://applied-ai-day5-tech.manjom.workers.dev) | 📅 [Day 5](days/day-5.md) |
+
+In the slides: **→** is the next step.
+
 ## Get your own copy
 
 1. Green button **Code** → **Download ZIP**. Or in the terminal:

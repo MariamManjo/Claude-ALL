@@ -2,7 +2,7 @@
 
 You describe a website and Claude Code builds it. You put it online, learn to work like a pro, and build a site for a client.
 
-[Open the slides](https://applied-ai-day2-tech.manjom.workers.dev)
+🖥️ [Open the slides](https://applied-ai-day2-tech.manjom.workers.dev)
 
 > **Were you here?** Use this page to find a prompt again.
 > **Were you absent?** Do only **Must do** (about 1 hour). Or open this folder in Claude Code and write `/catch-up 2`.

@@ -2,7 +2,7 @@
 
 How AI became ChatGPT and Claude, how to write a good prompt, and real jobs with Claude.
 
-[Open the slides](https://applied-ai-day1-tech.manjom.workers.dev)
+🖥️ [Open the slides](https://applied-ai-day1-tech.manjom.workers.dev)
 
 > **Were you here?** Use this page to find a prompt again.
 > **Were you absent?** Do only **Must do** (about 1 hour). Or open this folder in Claude Code and write `/catch-up 1`.

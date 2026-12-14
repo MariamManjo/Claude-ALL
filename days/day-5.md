@@ -2,6 +2,8 @@
 
 Your own Telegram bot, a voice agent, a public link for your Python app, Docker, then tests, safety and your final demo.
 
+🖥️ [Open the slides](https://applied-ai-day5-tech.manjom.workers.dev)
+
 > **Were you here?** Use this page to find a prompt again.
 > **Were you absent?** Do only **Must do** (about 1 hour). Or open this folder in Claude Code and write `/catch-up 5`.
 
