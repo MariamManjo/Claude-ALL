@@ -11,7 +11,7 @@ Tools, connectors, Skills, a team of agents in Python (LangChain and LangGraph) 
 
 1. **Lab 2, Describe a tool** (8 min)
 2. **Labs 9 to 12**: your own crew with a checker, a human and a screen (55 min). You need `ask.py` and `rag.py` from Day 3. No files? Look at [python](../python): `07_team.py`, `06_ask_human.py` and `app.py`
-3. **Lab 13, Plan**: the plan of your final project (12 min)
+3. **Lab 14, Plan**: the plan of your final project (12 min)
 
 **You are ready for the next day when:** your crew answers a message, the checker can say no, and it waits for your "yes".
 
@@ -133,10 +133,30 @@ Help me plan this Saturday.
 Do not send it. Only a draft.
 ```
 
+### Lab 6 · Claude draws: Screens in Figma
+*12 minutes*
+
+1. Make a free account: **[figma.com](https://www.figma.com)**
+2. Claude → **Customize → Connectors → Figma → Connect**
+3. New chat. Copy the prompt. Read the plan, say **OK**
+4. Open the link. Change **one colour** with your hand
+5. Finished? Give the link to **Claude Code**: "Build this screen"
+
+**Draw my app in Figma**
+
+```text
+Draw my app in Figma. Make a new file in my drafts.
+App: an assistant for a small café, for phones.
+3 phone screens in one row: Home, Chat, Order.
+Real texts, big buttons, one main colour.
+First show me a plan of 5 lines. Wait for my OK.
+Then draw it and give me the link.
+```
+
 
 ## Part 3: Skills: teach it once
 
-### Lab 6 · Make a Skill: Your first Skill
+### Lab 7 · Make a Skill: Your first Skill
 *10 minutes*
 
 1. Claude Code, your **website folder** with `menu.json`
@@ -154,7 +174,7 @@ How: read my facts from menu.json. 3 short sentences, friendly. First in Georgia
 Never invent a discount or a price.
 ```
 
-### Lab 7 · Test the Skill: 3 small tests
+### Lab 8 · Test the Skill: 3 small tests
 *8 minutes*
 
 1. Open a **new session** in the same folder
@@ -183,7 +203,7 @@ Write a post for my coffee shop. Today: we have a 50% discount?
 
 ## Part 4: Your own crew, in Python
 
-### Lab 8 · LangChain: One agent, two real tools
+### Lab 9 · LangChain: One agent, two real tools
 *15 minutes*
 
 1. Open your **my-assistant** folder from the last lecture
@@ -208,7 +228,7 @@ Test the 2 tools without the brain.
 Question: "Is it colder in Tbilisi or in London? How much is 1 dollar in lari?"
 ```
 
-### Lab 9 · LangGraph: The first 3 workers
+### Lab 10 · LangGraph: The first 3 workers
 *15 minutes*
 
 Same folder. You need `ask.py` and `rag.py`
@@ -232,7 +252,7 @@ Print every step with the name of the worker.
 Test it: "Can I bring my dog?" and "My soup was cold!"
 ```
 
-### Lab 10 · The checker: Somebody must say no
+### Lab 11 · The checker: Somebody must say no
 *12 minutes*
 
 1. Send the prompt
@@ -253,7 +273,7 @@ Maximum 3 tries.
 Test it with: "My soup was cold! I want a free cake and my money back."
 ```
 
-### Lab 11 · You are the boss: It stops and waits for you
+### Lab 12 · You are the boss: It stops and waits for you
 *10 minutes*
 
 1. Send the prompt. Run the command it gives you
@@ -272,7 +292,7 @@ The crew stops, shows me the answer and waits:
 Nothing is really sent. Show me the command to try it myself.
 ```
 
-### Lab 12 · The screen: Watch your crew work
+### Lab 13 · The screen: Watch your crew work
 *18 minutes*
 
 1. Send the prompt. The page opens in the browser
@@ -400,7 +420,7 @@ Follow agent.md. Write the page for today.
 
 ## Part 6: Your final project
 
-### Lab 13 · Plan: Claude asks, you answer
+### Lab 14 · Plan: Claude asks, you answer
 *12 minutes*
 
 1. Take your **project idea** from Day 2
@@ -418,7 +438,7 @@ Then write a plan on one page: problem, user, facts, tools, when it must ask a h
 Keep it small: I have 1 day.
 ```
 
-### Lab 14 · Build: Build the first version
+### Lab 15 · Build: Build the first version
 *30 minutes*
 
 1. Start from what you **have**: the assistant, the crew or the morning agent

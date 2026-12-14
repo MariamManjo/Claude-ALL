@@ -14,6 +14,7 @@ Everything here is for beginners. Simple English. Copy, paste, try.
 | 🤖 Make an agent | [5 · Agents](handbook/5-agents.md) · [Python agents](python/README.md) |
 | 🔎 Answer from your files, or use a free model | [6 · RAG and Ollama](handbook/6-rag-and-ollama.md) |
 | 🌍 Put it online | [7 · Online](handbook/7-online.md) |
+| 🎁 Find free tools and student gifts | [9 · Free tools](handbook/9-free.md) |
 | 🔗 Find more | [8 · Links](handbook/8-links.md) |
 
 ## The course

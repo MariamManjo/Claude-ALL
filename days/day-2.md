@@ -13,6 +13,7 @@ You describe a website and Claude Code builds it. You put it online, learn to wo
 2. **Steps 5 and 6**: publish and go live (15 min)
 3. **Lab 5, Rules** and **Lab 6, Find the bug** (20 min)
 4. **Lab 10 and Lab 11**: a site for one real person, a friend or your family (as long as you like)
+5. **Student gifts**: ask for the free [GitHub Student Pack](https://education.github.com/pack). The answer can take days (5 min)
 
 **You are ready for the next day when:** your website opens on your phone, and your folder has a `CLAUDE.md`.
 
@@ -337,4 +338,22 @@ It must look good on a phone.
 When you finish, check it yourself against every line of the brief. Show me a table: line, done or not.
 
 (paste the brief here)
+```
+
+### At home · Your own name: Connect your free domain
+
+1. Take your free domain: **[education.github.com/pack](https://education.github.com/pack)**
+2. GitHub: your site → **Settings → Pages → Custom domain**. Write it, **Save**
+3. Send the prompt to Claude. It tells you what to write at the domain shop
+4. Wait. Then tick **Enforce HTTPS**
+
+**Connect my domain**
+
+```text
+My site is YOURNAME.github.io
+My new domain is YOURDOMAIN, from (the name of the shop).
+Read the GitHub Pages page about custom domains.
+Give me a table: what I write in the DNS settings.
+Then tell me how I can check that it works.
+Maximum 10 lines.
 ```

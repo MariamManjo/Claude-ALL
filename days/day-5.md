@@ -1,6 +1,6 @@
 # Day 5: Put it online, test it, show it
 
-Your own Telegram bot, a voice agent, a public link for your Python app, Docker, then tests, safety and your final demo.
+Your own Telegram bot, a voice for your assistant, a public link for your Python app, Docker, then tests, safety and your final demo.
 
 🖥️ [Open the slides](https://applied-ai-day5-tech.manjom.workers.dev)
 
@@ -11,8 +11,8 @@ Your own Telegram bot, a voice agent, a public link for your Python app, Docker,
 
 1. **Lab 1, Your own bot** (16 min). You need `rag.py` and `ask.py` from Day 3. No files? Use [08_telegram_bot.py](../python/08_telegram_bot.py)
 2. **Lab 6 and Lab 7**: write 8 tests and build the test page (21 min)
-3. **Lab 8, Fix** and **Lab 9, Safety check** (22 min)
-4. **Lab 10, Script** and **Lab 12, Rehearse** (24 min)
+3. **Lab 9, Fix** and **Lab 10, Safety check** (22 min)
+4. **Lab 11, Script** and **Lab 12, Rehearse** (24 min)
 
 **You are ready for the next day when:** your bot answers on your phone, and you can show your project live in 5 minutes.
 
@@ -51,23 +51,27 @@ Make bot.py: my own Telegram bot. It answers with rag.py.
 Show me the command to start it.
 ```
 
-### Lab 2 · Voice agent: Build an agent you can call
+### Lab 2 · Voice agent: Talk to your assistant
 *12 minutes*
 
-1. Open **[elevenlabs.io](https://elevenlabs.io)** → **Agents**. New agent, **Blank**
-2. **First message:** "Hello! Sea Breeze Café!"
-3. **System prompt:** copy it from the right
-4. **Knowledge base:** add your facts as text
-5. **Voice:** choose one. Press **Test**. Talk!
+1. Folder **my-assistant**: send the prompt
+2. Open **localhost:8600** in **Chrome**. Allow the microphone
+3. Press and talk: "Are dogs welcome?"
+4. Look at the **3 lights**. Which part is the slowest?
+5. Ask something it does **not** know. What does it say?
 
-**System prompt**
+**A voice for your assistant**
 
 ```text
-You answer the phone for Sea Breeze Café.
-Be friendly. Say 1 or 2 short sentences.
-Use only the facts in your knowledge base.
-If the answer is not there, say "I don't know, please ask our team".
-Speak the language of the caller.
+Make voice.py: I talk to my assistant and it talks back.
+- Only Python, no new libraries. A page on localhost:8600, only for this laptop
+- Ear: the browser listens (Web Speech API). I press a button and talk
+- Brain: answer() from rag.py
+- Mouth: the browser reads the answer aloud
+- Show 3 lights: Ear, Brain, Mouth. Which one works now?
+- Buttons: English and ქართული. No Georgian voice on this computer? Tell me and show the text
+- A text box too, for people without a microphone
+Start it and give me the link.
 ```
 
 ### Lab 3 · Get it ready: Before other people come
@@ -165,7 +169,28 @@ At the top: my score, big. Save my clicks when I close the page. A button "Start
 My tests: (paste the table)
 ```
 
-### Lab 8 · Fix: Fix one, test all
+### Lab 8 · See inside: A camera on your crew
+*10 minutes*
+
+1. Folder **my-assistant**: send the prompt
+2. Open **camera.html**. Who worked? In which order?
+3. Find the **slowest** worker and the **worst** answer
+4. Ask Claude: "Make only this worker faster"
+5. Run it again. Is it really faster?
+
+**A camera on your crew**
+
+```text
+Put a camera on my crew. Make watch.py. No new libraries. Do not change crew.py.
+Run the crew once with my message. Save the film in camera.html:
+- One row for every worker, in order
+- What it got, what it answered, how many seconds
+- A bar for the time. The slowest worker is orange
+- At the end it stops at my Yes or No, like before
+Test it with "My soup was cold!" and open camera.html.
+```
+
+### Lab 9 · Fix: Fix one, test all
 *13 minutes*
 
 1. Choose the **worst** mistake. Only one
@@ -188,7 +213,7 @@ Tell me which other tests I must run again.
 
 ## Part 3: Safe and fair
 
-### Lab 9 · Safety check: Is it safe to show?
+### Lab 10 · Safety check: Is it safe to show?
 *9 minutes*
 
 1. Claude Code, your **project folder**
@@ -214,7 +239,7 @@ Nothing found? Say it.
 
 ## Part 4: Your demo
 
-### Lab 10 · Script: Write what you will say
+### Lab 11 · Script: Write what you will say
 *12 minutes*
 
 1. New chat. Copy the prompt. Answer **3 questions**
@@ -234,24 +259,6 @@ Then write what I say, in Georgian, in short sentences:
 1 minute: what it cannot do yet, and what is next
 ```
 
-### Lab 11 · AI video: A trailer for your project
-*6 minutes*
-
-1. Copy the prompt. Change **my coffee shop** to **your project**
-2. Read the answer. Can you **see** the film?
-3. Change the camera or the light. Better?
-4. The class chooses **one**. We make it together
-
-**Let Claude write the video prompt**
-
-```text
-Write a prompt for an AI video tool.
-Video: 5 seconds, for my coffee shop.
-One place, one action, one camera move.
-Say: what we see, the light, the mood.
-Maximum 50 words. Only the prompt.
-```
-
 ### Lab 12 · Rehearse: Practise with a timer
 *12 minutes*
 
@@ -259,19 +266,3 @@ Maximum 50 words. Only the prompt.
 2. They say: one **good** thing, one **change**
 3. Change places
 4. Make **3 screenshots**. No Wi-Fi? You still have a demo
-
-### At home · Voice on your site: Put it on your website
-
-1. Call a friend's agent. Ask something it does **not** know
-2. In ElevenLabs open **Widget**. Copy the code
-3. Give the code to **Claude Code**
-4. Commit, Push. **Call your website** from your phone
-
-**Voice on your site**
-
-```text
-Add my voice agent to my website.
-This is the code from ElevenLabs:
-
-(paste the code here)
-```
