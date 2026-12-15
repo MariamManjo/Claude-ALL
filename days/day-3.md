@@ -1,6 +1,6 @@
 # Day 3: Connect your app to the world
 
-APIs, an assistant that answers from your facts (RAG), the same assistant as a Python app on your laptop, open models, and the first agent.
+APIs, an assistant that answers from your facts (RAG), the same assistant as a Python app, an exam with a score, and the first agent.
 
 🖥️ [Open the slides](https://applied-ai-day3-tech.manjom.workers.dev)
 
@@ -13,13 +13,15 @@ APIs, an assistant that answers from your facts (RAG), the same assistant as a P
 2. **Lab 7, Open book** (6 min)
 3. **Steps 1 to 4**: build your assistant and try to trick it (30 min)
 4. **Labs 9 to 13**: the same assistant in Python (70 min). No time? The finished one is in the folder [python](../python): run `app.py` or `04_rag.py`
+5. **Lab 14, The exam**: give your assistant a score (13 min)
+6. **Project page**: do "Project · Page 3" for your `PROJECT.md` (5 min). Look at the [finished example](../project/example.md)
 
 **You are ready for the next day when:** your assistant says "I don't know" when the answer is not in your facts, and your Python app opens in the browser.
 
 ## 3 check questions
 
 1. Why must an API key never be in your website code?
-2. Your assistant gives a wrong answer. What do you look at first?
+2. Your assistant gets 6 out of 10. "Found" is bad, too. Do you fix the search or the prompt?
 3. A doctor wants an assistant for private letters. Which brain do you choose, and why?
 
 ---
@@ -387,53 +389,68 @@ Make app.py with Streamlit: a chat page for rag.py.
 Start it and give me the link.
 ```
 
-### Lab 14 · Ollama: An AI that lives on your laptop
-*12 minutes*
 
-One laptop **per table**, 8 GB memory or more
+## Part 4: Is it good? Give it an exam
 
-1. Install **[ollama.com/download](https://ollama.com/download)**
-2. In the terminal: line **1**. It downloads 3 to 4 GB
-3. Say hello. Then write `/bye`
-4. Send the prompt. Write `BRAIN = "ollama"` in `ask.py`
-5. **Turn off the Wi-Fi.** Ask your app!
+### Lab 14 · The exam: 10 questions, 2 marks
+*13 minutes*
+
+1. Folder **my-assistant**. Send the prompt
+2. Open `exam.csv`. Is every right answer **true**?
+3. Look at the table. **Found ? / 8 · Answer ? / 10**
+4. One question is wrong? Who made the mistake: the **librarian** or the **brain**?
+5. Add **1 question** of your own. Run it again
 
 **Prompt for Claude Code**
 
 ```text
-Add a second brain to ask.py: Ollama, on my own computer.
-- At the top: BRAIN = "claude" or "ollama"
-- Ollama is at http://localhost:11434/api/chat, model "qwen3.5:4b"
-- No new libraries. Ollama is not running? Say it in simple words
-Do not change rag.py or app.py.
+Make an exam for rag.py.
+1. docs/hotel.txt: a guest guide for a small hotel in Batumi. About 600 words, 5 long paragraphs, no lists. Many exact facts: times, prices, rules
+2. exam.csv: 10 questions. 8 have the answer in hotel.txt, 2 do not. Ask like a real guest, with other words than the guide
+3. exam.py: run all 10, five at the same time. Two marks for every question:
+   FOUND: is the fact in the 3 pieces?
+   ANSWER: is the answer right? Claude compares it with the right answer: yes or no
+Show a table. At the end: Found ?/8, Answer ?/10.
+Do not change rag.py. Run the exam.
 ```
 
+### Lab 15 · Cut it better: 20, 60 or 200 words?
+*10 minutes*
 
-## Part 4: Open models: Hugging Face
+1. Guess first: which size **wins**? Hands up
+2. Send the prompt. It runs the exam **3 times**
+3. Which size finds the most? Which one is **cheap**?
+4. Compare with our result on the right
+5. **Commit** the best one
 
-### Lab 15 · Look inside: Read a model page
-*6 minutes*
-
-1. Open the **model page** (link below)
-2. What is its **job**? Who made it?
-3. Find the **license**. How many downloads?
-4. Open **huggingface.co/spaces**. Try one app for 2 minutes
-
-### Lab 16 · Use a model: Your website can see
-*11 minutes*
-
-1. Claude Code, your website folder. Copy the prompt
-2. Open `photo.html`. Wait for the model
-3. Choose a photo: a **street**, a **desk**, a **cat**
-4. Find a photo where it is **wrong**
-5. Like it? Commit and Push
-
-**A model that sees**
+**Prompt for Claude Code**
 
 ```text
-Make a page photo.html: I choose a photo, and the page says what is in it and draws boxes around the things.
-Use a free Hugging Face model with Transformers.js, in the browser. No key.
-Show "Loading the model..." while it loads.
+rag.py cuts a .txt by lines. My lines are long, so one piece has too many words.
+1. In rag.py cut long lines into pieces of SIZE words. The next piece starts 10 words earlier (overlap)
+2. Run exam.py with SIZE = 20, 60 and 200
+3. Show a table: size, Found, Answer, words sent to Claude for one question
+Which SIZE is the best? Say why in one sentence. Keep it in rag.py.
+Do not change the questions.
+```
+
+### Lab 16 · Sources: Where did you read this?
+*7 minutes*
+
+1. Send the prompt
+2. Ask 2 questions in your app. Do you see the **file**?
+3. Open the file. Is the fact **really there**?
+4. Put in a **PDF**. Is the page number right?
+
+**Prompt for Claude Code**
+
+```text
+Show where every answer comes from.
+1. rag.py: every piece remembers its file name. In a .pdf also the page
+2. app.py: under the answer write the source, like: hotel.txt, or rules.pdf, page 2
+3. Show only the pieces that the answer really used, like [1]
+4. "I don't know" has no source
+Run exam.py again. The score must not go down.
 ```
 
 
@@ -492,4 +509,63 @@ Follow agent.md. City: Atlantis
 Change agent.md: check 2 cities and choose the better one.
 Change agent.md: I have only 2 hours and no car.
 Change agent.md: write the plan in Georgian.
+```
+
+### Project · Page 3: Show the proof
+*5 minutes*
+
+1. Which part of today does **your project** need?
+2. Write 4 notes: **done, next, stuck, score**
+3. Copy the prompt. Paste your notes and **`PROJECT.md`**
+4. Read the table **Decisions**. Do you know **why**?
+5. Save. **Commit** → **Push**
+
+**Page 3 · Proof**
+
+```text
+Update our project page. Keep the old parts. Add:
+## How it works: 4 lines, from the question to the answer
+## Quality: our exam score, only from our notes
+## Decisions: a table: what we decided, why
+## Stand-up: done, next, stuck
+Our notes: (done, next, stuck, our score)
+<page>
+(paste PROJECT.md here)
+</page>
+```
+
+### At home · Use a model: Your website can see
+
+1. Claude Code, your website folder. Copy the prompt
+2. Open `photo.html`. Wait for the model
+3. Choose a photo: a **street**, a **desk**, a **cat**
+4. Find a photo where it is **wrong**
+5. Like it? Commit and Push
+
+**A model that sees**
+
+```text
+Make a page photo.html: I choose a photo, and the page says what is in it and draws boxes around the things.
+Use a free Hugging Face model with Transformers.js, in the browser. No key.
+Show "Loading the model..." while it loads.
+```
+
+### At home · Ollama: An AI that lives on your laptop
+
+Your laptop needs 8 GB memory or more
+
+1. Install **[ollama.com/download](https://ollama.com/download)**
+2. In the terminal: line **1**. It downloads 3 to 4 GB
+3. Say hello. Then write `/bye`
+4. Send the prompt. Write `BRAIN = "ollama"` in `ask.py`
+5. **Turn off the Wi-Fi.** Ask your app!
+
+**Prompt for Claude Code**
+
+```text
+Add a second brain to ask.py: Ollama, on my own computer.
+- At the top: BRAIN = "claude" or "ollama"
+- Ollama is at http://localhost:11434/api/chat, model "qwen3.5:4b"
+- No new libraries. Ollama is not running? Say it in simple words
+Do not change rag.py or app.py.
 ```

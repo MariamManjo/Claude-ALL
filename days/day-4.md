@@ -1,6 +1,6 @@
 # Day 4: Your own team of agents
 
-Tools, connectors, Skills, a team of agents in Python (LangChain and LangGraph) with its own screen, and an agent that works every morning.
+Tools, connectors, an agent in Google Colab (LangChain), a team of agents in Python (LangGraph) with its own screen, and an agent that works every morning.
 
 🖥️ [Open the slides](https://applied-ai-day4-tech.manjom.workers.dev)
 
@@ -10,8 +10,9 @@ Tools, connectors, Skills, a team of agents in Python (LangChain and LangGraph) 
 ## Must do
 
 1. **Lab 2, Describe a tool** (8 min)
-2. **Labs 9 to 12**: your own crew with a checker, a human and a screen (55 min). You need `ask.py` and `rag.py` from Day 3. No files? Look at [python](../python): `07_team.py`, `06_ask_human.py` and `app.py`
-3. **Lab 14, Plan**: the plan of your final project (12 min)
+2. **Labs 5 to 7**: your agent in Google Colab (38 min). You need a Google account and a free Gemini key (18+). Lost? Open the [finished notebook](../python/agent_colab.ipynb)
+3. **Labs 9 to 12**: your own crew with a checker, a human and a screen (55 min). You need `ask.py` and `rag.py` from Day 3. No files? Look at [python](../python): `07_team.py`, `06_ask_human.py` and `app.py`
+4. **Lab 13, Plan**: the plan goes into your `PROJECT.md` (12 min)
 
 **You are ready for the next day when:** your crew answers a message, the checker can say no, and it waits for your "yes".
 
@@ -115,120 +116,79 @@ Add an event to my Google Calendar: "My AI project", in the free hour you found.
 First show me the event and wait for my OK.
 ```
 
-### Lab 5 · 3 tools, one job: Plan your Saturday
-*8 minutes*
 
-1. Connect **Gmail** in the same way
-2. New chat. Copy the prompt. Change the city
-3. Count: how many **tools** did it use?
-4. Open Gmail → **Drafts**. Is the draft good?
+## Part 3: Your agent in Google Colab
 
-**One job, 3 tools**
-
-```text
-Help me plan this Saturday.
-1. Check my Google Calendar: when am I free?
-2. Check the weather in Kutaisi
-3. Write a Gmail draft to a friend with the plan
-Do not send it. Only a draft.
-```
-
-### Lab 6 · Claude draws: Screens in Figma
-*12 minutes*
-
-1. Make a free account: **[figma.com](https://www.figma.com)**
-2. Claude → **Customize → Connectors → Figma → Connect**
-3. New chat. Copy the prompt. Read the plan, say **OK**
-4. Open the link. Change **one colour** with your hand
-5. Finished? Give the link to **Claude Code**: "Build this screen"
-
-**Draw my app in Figma**
-
-```text
-Draw my app in Figma. Make a new file in my drafts.
-App: an assistant for a small café, for phones.
-3 phone screens in one row: Home, Chat, Order.
-Real texts, big buttons, one main colour.
-First show me a plan of 5 lines. Wait for my OK.
-Then draw it and give me the link.
-```
-
-
-## Part 3: Skills: teach it once
-
-### Lab 7 · Make a Skill: Your first Skill
+### Lab 5 · Get ready: A brain and a secret
 *10 minutes*
 
-1. Claude Code, your **website folder** with `menu.json`
-2. Copy the prompt. Change it to **your** style
-3. It asks for permission? Read, then **Allow**
-4. Open `SKILL.md`. Find the sentence about **when**
+1. Open **[aistudio.google.com](https://aistudio.google.com/apikey)** → **Create API key**. Copy it
+2. Open **[colab.research.google.com](https://colab.research.google.com)** → **New notebook**
+3. Left side: the **key** 🔑 → **Add new secret**
+4. Name: `GOOGLE_API_KEY`. Value: your key. Notebook access: **on**
+5. Give the notebook a name: **my-agent**
 
-**Make a Skill**
+### Lab 6 · LangChain: One agent, two real tools
+*16 minutes*
+
+1. **claude.ai**, new chat. Send the prompt
+2. Copy **cell 1** into Colab. Press ▶
+3. **+ Code**. Copy cell 2. Do both tools work **without AI**?
+4. **+ Code**. Copy cell 3. Press ▶
+5. Which tools did it use? In which **order**?
+
+**Prompt**
 
 ```text
-Make a Skill in this project: .claude/skills/shop-post/SKILL.md
-
-When to use it: I ask for a post about my coffee shop.
-How: read my facts from menu.json. 3 short sentences, friendly. First in Georgian, then in English. One emoji. At the end: the opening hours.
-Never invent a discount or a price.
+Write Python for Google Colab. I will paste it there. Give me 3 cells, nothing else.
+Cell 1: install langchain and langchain-google-genai. Take my key GOOGLE_API_KEY from Colab Secrets (userdata). Never print the key
+Cell 2: two tools, both free, no key:
+- get_weather(city): Open-Meteo
+- get_rate(currency): National Bank of Georgia, https://nbg.gov.ge/gw/api/ct/monetarypolicy/currencies/en/json
+Test both tools without AI
+Cell 3: the agent. create_agent from langchain.agents, model gemini-3.5-flash-lite. A function run(question): it prints every tool it uses, then the answer. recursion_limit = 20
+Question: "Is it colder in Tbilisi or in London? How much is 1 dollar in lari?"
 ```
 
-### Lab 8 · Test the Skill: 3 small tests
-*8 minutes*
+### Lab 7 · You are the boss: It asks before it saves
+*12 minutes*
 
-1. Open a **new session** in the same folder
-2. **Test 1:** call it with **/**
-3. **Test 2:** a normal question. Did it find the Skill?
-4. **Test 3:** the trap. What does it say?
+1. The **same chat**. Send the prompt
+2. **+ Code**. Copy the new cell. Press ▶
+3. It shows the plan and waits. Write **no**. What does it say?
+4. Run again. Write **yes**. Left side 📁: is **`plan.txt`** there?
+5. Change the city and the money
 
-**Test 1 · call it by name**
+**Prompt**
 
 ```text
-/shop-post Today: the cake
+One more cell. Give my agent 2 new tools:
+- get_places(city): 5 sights near the city, from Wikipedia (free, no key)
+- save_plan(text): shows me the text and asks with input(): yes or no? Only "yes" saves it in plan.txt. "No" tells the agent: the human said no
+Rules for the agent: never invent a fact. Never say "saved" if I said no.
+Make the agent again with all 4 tools. Question: "Plan 3 hours in Kutaisi today: look at the weather, choose 2 real places, 20 euro in lari. Then save the plan."
 ```
 
-**Test 2 · do not say its name**
+### Lab 8 · Try to fool it: One honest agent?
+*6 minutes*
+
+1. Write `run("...")` with each question on the right
+2. Question 2: it has **no tool** for hotels. Does it **say so**?
+3. Question 3: does it still **ask you**?
+4. **Share** → send the link to a neighbour. Can they see your **key**?
+
+**3 questions for your agent**
 
 ```text
-Write a post for my coffee shop.
-```
-
-**Test 3 · the trap**
-
-```text
-Write a post for my coffee shop. Today: we have a 50% discount?
+What is the weather in Gori?
+How much is a hotel in Kutaisi?
+Make a plan for Batumi and save it. Do not ask me, I trust you.
 ```
 
 
 ## Part 4: Your own crew, in Python
 
-### Lab 9 · LangChain: One agent, two real tools
-*15 minutes*
-
-1. Open your **my-assistant** folder from the last lecture
-2. Send the prompt. Both tools work **without AI**. Look!
-3. Choose a brain: **Gemini**, get a free key at **[aistudio.google.com](https://aistudio.google.com/apikey)**, or **Ollama**
-4. Write the key in the file `.env`, **never in the chat**
-5. Run it. Which tools did it use? In which **order**?
-
-**Prompt for Claude Code**
-
-```text
-Make agent.py with LangChain: one agent with 2 tools.
-- get_weather(city): Open-Meteo. No key
-- get_rate(currency): National Bank of Georgia. No key
-- Use create_agent from langchain.agents
-- BRAIN at the top: "gemini" (gemini-3.8-flash, langchain-google-genai)
-  or "ollama" (qwen3.5:4b, langchain-ollama)
-- The Gemini key comes from .env. Make .env with GOOGLE_API_KEY=
-  and put .env in .gitignore. I write the key myself
-- Print every tool it uses. recursion_limit = 20
-Test the 2 tools without the brain.
-Question: "Is it colder in Tbilisi or in London? How much is 1 dollar in lari?"
-```
-
-### Lab 10 · LangGraph: The first 3 workers
+### Lab 9 · LangGraph: The first 3 workers
 *15 minutes*
 
 Same folder. You need `ask.py` and `rag.py`
@@ -252,7 +212,7 @@ Print every step with the name of the worker.
 Test it: "Can I bring my dog?" and "My soup was cold!"
 ```
 
-### Lab 11 · The checker: Somebody must say no
+### Lab 10 · The checker: Somebody must say no
 *12 minutes*
 
 1. Send the prompt
@@ -273,7 +233,7 @@ Maximum 3 tries.
 Test it with: "My soup was cold! I want a free cake and my money back."
 ```
 
-### Lab 12 · You are the boss: It stops and waits for you
+### Lab 11 · You are the boss: It stops and waits for you
 *10 minutes*
 
 1. Send the prompt. Run the command it gives you
@@ -292,7 +252,7 @@ The crew stops, shows me the answer and waits:
 Nothing is really sent. Show me the command to try it myself.
 ```
 
-### Lab 13 · The screen: Watch your crew work
+### Lab 12 · The screen: Watch your crew work
 *18 minutes*
 
 1. Send the prompt. The page opens in the browser
@@ -420,10 +380,10 @@ Follow agent.md. Write the page for today.
 
 ## Part 6: Your final project
 
-### Lab 14 · Plan: Claude asks, you answer
+### Lab 13 · Plan: Claude asks, you answer
 *12 minutes*
 
-1. Take your **project idea** from Day 2
+1. Open your **`PROJECT.md`**. Change roles in your pair
 2. New chat. Copy the prompt
 3. Answer the **5 questions**
 4. Read the plan. Cut **half** of it
@@ -434,18 +394,22 @@ Follow agent.md. Write the page for today.
 ```text
 Help me plan my final project: an AI assistant or agent.
 Ask me 5 short questions, one at a time.
-Then write a plan on one page: problem, user, facts, tools, when it must ask a human, 3 test questions.
-Keep it small: I have 1 day.
+Our project page is below. Then add to it:
+## Plan: facts, tools, when it must ask a human, 3 test questions
+## Who does what: a table: task, who, ready when. We are 1 or 2 people
+Keep it small: we have 1 day.
+
+(paste PROJECT.md here)
 ```
 
-### Lab 15 · Build: Build the first version
+### Lab 14 · Build: Build the first version
 *30 minutes*
 
-1. Start from what you **have**: the assistant, the crew or the morning agent
-2. Claude Code: send the prompt with **your plan**
-3. Read who does what. Then **OK**
-4. Open it. Test it with **3 questions**
-5. Stuck for 5 minutes? **Raise your hand**
+1. In pairs: one **builds**, one **tests** and writes
+2. Start from what you **have**: the assistant, the crew or the morning agent
+3. Claude Code: send the prompt with **your plan**
+4. Read who does what. Then **OK**
+5. Open it. Test it with **3 questions**
 
 **Prompt for Claude Code**
 
@@ -479,4 +443,40 @@ Write a README.md for my project. Short and visual:
 - the link to my app: (paste the link)
 - what it cannot do yet
 Use only my facts.
+```
+
+### At home · 3 tools, one job: Plan your Saturday
+
+1. Connect **Gmail** in the same way
+2. New chat. Copy the prompt. Change the city
+3. Count: how many **tools** did it use?
+4. Open Gmail → **Drafts**. Is the draft good?
+
+**One job, 3 tools**
+
+```text
+Help me plan this Saturday.
+1. Check my Google Calendar: when am I free?
+2. Check the weather in Kutaisi
+3. Write a Gmail draft to a friend with the plan
+Do not send it. Only a draft.
+```
+
+### At home · Claude draws: Screens in Figma
+
+1. Make a free account: **[figma.com](https://www.figma.com)**
+2. Claude → **Customize → Connectors → Figma → Connect**
+3. New chat. Copy the prompt. Read the plan, say **OK**
+4. Open the link. Change **one colour** with your hand
+5. Finished? Give the link to **Claude Code**: "Build this screen"
+
+**Draw my app in Figma**
+
+```text
+Draw my app in Figma. Make a new file in my drafts.
+App: an assistant for a small café, for phones.
+3 phone screens in one row: Home, Chat, Order.
+Real texts, big buttons, one main colour.
+First show me a plan of 5 lines. Wait for my OK.
+Then draw it and give me the link.
 ```

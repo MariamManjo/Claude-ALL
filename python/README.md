@@ -12,6 +12,7 @@
 | [06_ask_human.py](06_ask_human.py) | Stop and ask a person | ✅ |
 | [07_team.py](07_team.py) | A writer and a checker | ✅ |
 | [08_telegram_bot.py](08_telegram_bot.py) | Your own Telegram bot | ✅ only for you |
+| [agent_colab.ipynb](agent_colab.ipynb) | The agent of Day 4 in Google Colab. Nothing to install | Needs a free Gemini key |
 | [app.py](app.py) | A screen with Streamlit | ✅ |
 
 ## Start

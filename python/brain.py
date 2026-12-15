@@ -16,7 +16,7 @@ load_dotenv(Path(__file__).parent / ".env")
 
 NAMES = {
     "claude": "anthropic:claude-haiku-5-5",
-    "gemini": "google_genai:gemini-3.8-flash",
+    "gemini": "google_genai:gemini-3.5-flash-lite",
     "ollama": "ollama:qwen3.5",
 }
 

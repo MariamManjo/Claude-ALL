@@ -14,6 +14,7 @@ How AI became ChatGPT and Claude, how to write a good prompt, and real jobs with
 3. **Lab 15, No prompt!** (10 min)
 4. **Lab 16, Your library**: save your best prompt, you need it on Day 2 (5 min)
 5. **Final build, Step 1 and Step 2**: your first app (20 min)
+6. **Project page**: do "Project · Page 1" for your `PROJECT.md` (8 min). Look at the [finished example](../project/example.md)
 
 **You are ready for the next day when:** you have an app that opens with a link, and a free GitHub account.
 
@@ -570,7 +571,7 @@ Maximum 12 lines.
 ## Part 7: Projects — Claude on your documents
 
 ### Lab 21 · Projects: Your AI guide
-*25 minutes*
+*20 minutes*
 
 Topic: **your course**, **your city** or **a hobby**
 
@@ -606,7 +607,7 @@ Keep it simple. One screen.
 ```
 
 ### Final build · Step 2: Make it better
-*20 minutes*
+*15 minutes*
 
 **Check your app**
 
@@ -622,4 +623,29 @@ Keep it simple. One screen.
 Add a 10-second timer to every question.
 Make the questions harder.
 Change the colours to black and gold.
+```
+
+### Project · Page 1: Who has this problem?
+*8 minutes*
+
+1. Choose: **alone** or **in pairs**
+2. Copy the prompt. Write your idea in **one sentence**
+3. Claude asks **4 questions**. Not sure? Say "we do not know"
+4. Save the page as **`PROJECT.md`**
+5. Read the **one line** to another team. Do they understand?
+
+**Page 1 · Idea**
+
+```text
+You are a startup coach. We are 1 or 2 people with an idea.
+Our idea: (one sentence)
+
+Ask us 4 short questions, one at a time: who has this problem? How often? What do they do today? How do we know it is true?
+Then write page 1 of our project, short and professional:
+# Name of the project
+**In one line:** We help [who] to [do what], without [the pain]
+## Problem
+## User
+## We do not know yet: 3 questions for real people
+Only our facts. No invented numbers. Not sure? Write "?"
 ```

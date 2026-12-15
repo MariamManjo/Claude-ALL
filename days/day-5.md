@@ -1,6 +1,6 @@
 # Day 5: Put it online, test it, show it
 
-Your own Telegram bot, a voice for your assistant, a public link for your Python app, Docker, then tests, safety and your final demo.
+Your own Telegram bot, a public link for your Python app, Docker with a database, then tests, safety and your final pitch.
 
 🖥️ [Open the slides](https://applied-ai-day5-tech.manjom.workers.dev)
 
@@ -12,7 +12,7 @@ Your own Telegram bot, a voice for your assistant, a public link for your Python
 1. **Lab 1, Your own bot** (16 min). You need `rag.py` and `ask.py` from Day 3. No files? Use [08_telegram_bot.py](../python/08_telegram_bot.py)
 2. **Lab 6 and Lab 7**: write 8 tests and build the test page (21 min)
 3. **Lab 9, Fix** and **Lab 10, Safety check** (22 min)
-4. **Lab 11, Script** and **Lab 12, Rehearse** (24 min)
+4. **Lab 11, Script** and **Lab 12, Rehearse**: your pitch and the final `PROJECT.md` (24 min)
 
 **You are ready for the next day when:** your bot answers on your phone, and you can show your project live in 5 minutes.
 
@@ -51,30 +51,7 @@ Make bot.py: my own Telegram bot. It answers with rag.py.
 Show me the command to start it.
 ```
 
-### Lab 2 · Voice agent: Talk to your assistant
-*12 minutes*
-
-1. Folder **my-assistant**: send the prompt
-2. Open **localhost:8600** in **Chrome**. Allow the microphone
-3. Press and talk: "Are dogs welcome?"
-4. Look at the **3 lights**. Which part is the slowest?
-5. Ask something it does **not** know. What does it say?
-
-**A voice for your assistant**
-
-```text
-Make voice.py: I talk to my assistant and it talks back.
-- Only Python, no new libraries. A page on localhost:8600, only for this laptop
-- Ear: the browser listens (Web Speech API). I press a button and talk
-- Brain: answer() from rag.py
-- Mouth: the browser reads the answer aloud
-- Show 3 lights: Ear, Brain, Mouth. Which one works now?
-- Buttons: English and ქართული. No Georgian voice on this computer? Tell me and show the text
-- A text box too, for people without a microphone
-Start it and give me the link.
-```
-
-### Lab 3 · Get it ready: Before other people come
+### Lab 2 · Get it ready: Before other people come
 *10 minutes*
 
 1. **Commit** first. Now you can always go back
@@ -87,7 +64,7 @@ Start it and give me the link.
 
 ```text
 Make my assistant (app.py, rag.py, ask.py) ready for other people.
-- ask.py: add BRAIN = "gemini". Library google-genai, model gemini-3.8-flash.
+- ask.py: add BRAIN = "gemini". Library google-genai, model gemini-3.5-flash-lite.
   The key GOOGLE_API_KEY comes from .env or from st.secrets
 - Use this brain in the app. My Claude plan is only for me
 - Hide "Add a file". Maximum 10 questions in one visit, 300 letters each
@@ -97,7 +74,7 @@ Then look for keys and private data in all files. Show me a table.
 Do not publish anything.
 ```
 
-### Lab 4 · Go online: A link for your Python app
+### Lab 3 · Go online: A link for your Python app
 *12 minutes*
 
 1. GitHub Desktop: **Publish repository**. Look: `.env` must **not** be in the list!
@@ -106,8 +83,8 @@ Do not publish anything.
 4. **Advanced settings → Secrets**: write your key like on the right
 5. **Deploy**. Open the link on your **phone**
 
-### Lab 5 · Docker: Your app in a box
-*10 minutes*
+### Lab 4 · Docker: Your app in a box
+*12 minutes*
 
 In **pairs**. Docker Desktop on one laptop is enough
 
@@ -126,6 +103,29 @@ The file .env must NOT be inside the box.
 Explain every line of the Dockerfile in 5 words.
 Show me 2 commands: one to build, one to run.
 The run command uses --env-file .env
+```
+
+### Lab 5 · App + database: It remembers every question
+*14 minutes*
+
+1. **Commit** first. Send the prompt
+2. Run the **start** command. Open **localhost:8501**
+3. Ask 2 questions. Look at the **left side**
+4. **Stop** the boxes. **Start** again. Are the questions still there?
+5. Look **inside the table**. What do your users really ask?
+
+**Prompt for Claude Code**
+
+```text
+Now two boxes with Docker Compose: my app and a database.
+1. compose.yaml: box "app" is my Dockerfile, box "db" is postgres:17-alpine
+2. Save every question, answer and time in the database
+3. On the left of the page: the last 5 questions
+4. The data must stay when the boxes stop (a volume)
+5. Make a random database password. Write it only in .env
+6. Nobody outside can open the database: no port for "db"
+7. No database? app.py must still work, like before
+Show me 3 commands: start, stop, and look inside the table.
 ```
 
 
@@ -242,21 +242,35 @@ Nothing found? Say it.
 ### Lab 11 · Script: Write what you will say
 *12 minutes*
 
-1. New chat. Copy the prompt. Answer **3 questions**
-2. Read it **aloud**. Not your words? Change them
-3. Save your **2 live questions** in a note
-4. Put your **test score** into the README. **Push**
+1. Final **`PROJECT.md`**: send the second prompt
+2. New chat. Copy the prompt. Answer **3 questions**
+3. Read it **aloud**. Not your words? Change them
+4. Save your **2 live questions** in a note
+5. Put your **test score** into the README. **Push**
 
 **Write my demo**
 
 ```text
 Help me prepare a 5 minute demo of my project.
 Ask me 3 short questions, one at a time.
-Then write what I say, in Georgian, in short sentences:
+Then write what we say, in Georgian, in short sentences.
+We are 1 or 2 people. Two? Both of us speak:
 1 minute: who has this problem
 2 minutes: live, 2 questions I ask my AI
 1 minute: how it works
 1 minute: what it cannot do yet, and what is next
+```
+
+**Page 5 · Final**
+
+```text
+This is our project page after 5 days. Make the final version, one page long:
+Name and one line · Problem · User · Solution · How it works · Results: first score → last score, what people said · What it cannot do yet · Next step · Who did what
+Rules: only facts from the page and our notes. A number without a source? Take it out and tell us. Short sentences, no big words like "revolutionary".
+Our notes: (last score, what people said, who did what)
+<page>
+(paste PROJECT.md here)
+</page>
 ```
 
 ### Lab 12 · Rehearse: Practise with a timer
@@ -266,3 +280,25 @@ Then write what I say, in Georgian, in short sentences:
 2. They say: one **good** thing, one **change**
 3. Change places
 4. Make **3 screenshots**. No Wi-Fi? You still have a demo
+
+### At home · Voice agent: Talk to your assistant
+
+1. Folder **my-assistant**: send the prompt
+2. Open **localhost:8600** in **Chrome**. Allow the microphone
+3. Press and talk: "Are dogs welcome?"
+4. Look at the **3 lights**. Which part is the slowest?
+5. Ask something it does **not** know. What does it say?
+
+**A voice for your assistant**
+
+```text
+Make voice.py: I talk to my assistant and it talks back.
+- Only Python, no new libraries. A page on localhost:8600, only for this laptop
+- Ear: the browser listens (Web Speech API). I press a button and talk
+- Brain: answer() from rag.py
+- Mouth: the browser reads the answer aloud
+- Show 3 lights: Ear, Brain, Mouth. Which one works now?
+- Buttons: English and ქართული. No Georgian voice on this computer? Tell me and show the text
+- A text box too, for people without a microphone
+Start it and give me the link.
+```

@@ -1,6 +1,6 @@
 # Day 2: Vibe coding and your own website
 
-You describe a website and Claude Code builds it. You put it online, learn to work like a pro, and build a site for a client.
+You describe a website and Claude Code builds it. You put it online, learn to work like a pro, make your own skills, and build a site for a client.
 
 🖥️ [Open the slides](https://applied-ai-day2-tech.manjom.workers.dev)
 
@@ -11,17 +11,19 @@ You describe a website and Claude Code builds it. You put it online, learn to wo
 
 1. **Steps 1, 2 and 3**: folder, build, improve (25 min)
 2. **Steps 5 and 6**: publish and go live (15 min)
-3. **Lab 5, Rules** and **Lab 6, Find the bug** (20 min)
-4. **Lab 10 and Lab 11**: a site for one real person, a friend or your family (as long as you like)
-5. **Student gifts**: ask for the free [GitHub Student Pack](https://education.github.com/pack). The answer can take days (5 min)
+3. **Lab 5, Rules** (10 min)
+4. **Lab 9, Your own skill** and **Lab 10, Test the skill** (21 min). You need your `my-prompts` from Day 1
+5. **Lab 13, No prompt!**: a site for one real person, a friend or your family (as long as you like)
+6. **Student gifts**: ask for the free [GitHub Student Pack](https://education.github.com/pack). The answer can take days (5 min)
+7. **Project page**: do "Project · Page 2" for your `PROJECT.md` (8 min). Look at the [finished example](../project/example.md)
 
-**You are ready for the next day when:** your website opens on your phone, and your folder has a `CLAUDE.md`.
+**You are ready for the next day when:** your website opens on your phone, and your folder has a `CLAUDE.md` and one skill that works.
 
 ## 3 check questions
 
 1. What is the difference between commit and push?
 2. Claude writes prices in dollars every time. Where do you fix it, so it never happens again?
-3. Something is broken. What do you ask Claude BEFORE "fix it"?
+3. You write the same prompt every week. What do you make from it, and which line tells Claude when to use it?
 
 ---
 
@@ -150,7 +152,7 @@ Short and simple.
 ## Part 5: Claude Code like a pro
 
 ### Lab 4 · Plan first: Add a small tool
-*18 minutes*
+*12 minutes*
 
 Same folder, **new session**
 
@@ -173,7 +175,7 @@ Then show me a plan of 5 lines. Wait for my OK.
 ```
 
 ### Lab 5 · Rules: Teach it once
-*12 minutes*
+*10 minutes*
 
 1. Send **Prompt 1**. Look at `menu.html`: is there **₾**? Is there a link back?
 2. Send **Prompt 2**: your rules
@@ -197,7 +199,7 @@ Make a file CLAUDE.md in this folder with these rules:
 ```
 
 ### Lab 6 · Find the bug: 5 + 8 = 58 ?!
-*12 minutes*
+*10 minutes*
 
 1. Send **Prompt 1**. Open `bug.html`
 2. Press **Count**. What do you see?
@@ -233,7 +235,7 @@ Then fix only that.
 ```
 
 ### Lab 7 · Your first helper: One builds, one breaks
-*14 minutes*
+*12 minutes*
 
 1. Send **Prompt 1**. Claude asks? **Allow**
 2. Open the file `tester.md`. It is only **text**!
@@ -258,25 +260,95 @@ Use the tester helper on bug.html. Show me its table. Do not fix anything.
 ```
 
 
-## Part 6: The terminal and Cloudflare
+## Part 6: Skills: teach Claude your job
 
-### Lab 8 · Terminal: 5 words for the terminal
-*8 minutes*
+### Lab 8 · Ready skill: Install a design skill
+*14 minutes*
 
-Mac: the app **Terminal**. Windows: **PowerShell**
+1. GitHub Desktop: **Commit** first. Your save point!
+2. Claude Code: **+** → **Add plugins**
+3. Find **frontend-design**. Read what it does. Install it
+4. **New session**, your site folder. Copy the prompt
+5. Better? **Commit**. Worse? Discard the changes
 
-Write, then press **Enter**:
+**Prompt for Claude Code**
 
-1. `pwd`
-2. `ls`
-3. `mkdir hello`
-4. `cd hello`
-5. `node -v`
+```text
+Use the frontend-design skill.
+Redesign index.html. Keep every word and every price.
+One file, no libraries.
+```
 
-Do you see a number, like **v24**? Great, Node.js works
+### Lab 9 · Your own skill: Your prompt becomes a skill
+*14 minutes*
 
-### Lab 9 · Wrangler: One line, and it is online
-*20 minutes*
+1. Open your file **my-prompts** from yesterday
+2. Put your best prompt into the prompt on the right
+3. Send it. It asks for permission? Read → **Allow**
+4. Open `SKILL.md`. Find the sentence about **when**
+5. Is it true? Change it with your own words
+
+**Prompt for Claude Code**
+
+```text
+Make a skill in this project from my saved prompt.
+1. File: .claude/skills/NAME/SKILL.md. Choose a short NAME
+2. description: what it does, and when to use it. Use words that people really say
+3. Keep my rules. Do not add new ones
+4. The empty places {{...}} are what I write after the command
+At the end show me the name, and one example that I can copy.
+
+<my_prompt>
+PUT YOUR PROMPT FROM my-prompts HERE
+</my_prompt>
+```
+
+### Lab 10 · Test the skill: Does it really work?
+*7 minutes*
+
+**New session**, the same folder. Three tests:
+
+1. **Easy:** write **/** and the name of your skill, then a normal example
+2. **Alone:** only describe the job. Did Claude find the skill?
+3. **Trick:** ask for something against your rules
+
+Count: **? / 3**
+
+**Your 3 tests**
+
+```text
+1. Easy:  /NAME  a normal message
+2. Alone: describe the job. Do not write /NAME
+3. Trick: ask for something that is against the rules
+```
+
+### Lab 11 · A skill with steps: Check before you publish
+*10 minutes*
+
+1. Copy the prompt. **Allow**
+2. Write: **"Is my site ready?"**
+3. Read the table. Are all facts **true**?
+4. Fix **one** problem. Ask again
+5. READY? **Commit** → **Push**
+
+**Prompt for Claude Code**
+
+```text
+Make a skill: .claude/skills/site-check/SKILL.md
+Use it before I publish my site, or when I ask "is my site ready?"
+It checks every html file:
+1. Facts: list every price, date and name. I check them myself
+2. Private: is there a phone number, a home address, an email or a key?
+3. Links: does every link go to a page that exists?
+4. Phone: is there a viewport line?
+Show a table: check, OK or PROBLEM, where. Change nothing.
+Last line: READY or NOT READY.
+```
+
+
+## Part 7: Watch: one line, and it is online
+
+### Watch, or do it at home: One line, and it is online
 
 1. Send the prompt to Claude Code. Look: is there a folder **public**?
 2. Make a free account: **[dash.cloudflare.com](https://dash.cloudflare.com/sign-up)**
@@ -298,10 +370,10 @@ Do not publish.
 ```
 
 
-## Part 7: A real client
+## Part 8: A real client
 
-### Lab 10 · The client: Your neighbour is your client
-*15 minutes*
+### Lab 12 · The client: Your neighbour is your client
+*12 minutes*
 
 They need a website. **You** are the studio.
 
@@ -320,14 +392,19 @@ Only the 5 questions. I will ask them and write the answers here.
 Then write a brief of 8 lines. Mark everything we do not know with "?".
 ```
 
-### Lab 11 · Build it: From brief to website
-*30 minutes*
+### Lab 13 · No prompt!: Build it for your client
+*25 minutes*
 
-1. New **empty folder**. Open it in Claude Code
-2. Copy the prompt. Paste the **brief**
-3. Look at Claude's table: what is **not done**?
-4. Show the client. They can ask for **3 changes**
-5. Put it online: GitHub **or** Cloudflare
+New **empty folder**. Write the prompt **yourself**. Then check:
+
+- Only **true** facts? What was "?" in the brief stays empty
+- Does it look good on a **phone**?
+- What does `/site-check` say?
+- Does the **client** say yes? They get **3 changes**
+
+4 / 4? Put it online like this morning
+
+<details><summary>Try first, then look here</summary>
 
 **Prompt for Claude Code**
 
@@ -338,6 +415,30 @@ It must look good on a phone.
 When you finish, check it yourself against every line of the brief. Show me a table: line, done or not.
 
 (paste the brief here)
+```
+
+</details>
+
+### Project · Page 2: Your offer in 30 seconds
+*8 minutes*
+
+1. What did your **3 people** say? Put it into the page
+2. Copy the prompt. Paste your **`PROJECT.md`**
+3. Answer the hard question about your **weakest sentence**
+4. Save `PROJECT.md` in your website folder. **Commit** → **Push**
+5. Pitch to another team: **30 seconds**, no laptop
+
+**Page 2 · Offer**
+
+```text
+This is our project page. Add 3 parts. Do not change the other parts.
+## Solution: 3 sentences, no technical words
+## First version: the ONE thing it does. And 3 things it does NOT do yet
+## What people said: an empty table: who (no names), what they said, what we learned
+Then read the page like an investor: which sentence is the weakest? Ask us one question about it.
+<page>
+(paste PROJECT.md here)
+</page>
 ```
 
 ### At home · Your own name: Connect your free domain
