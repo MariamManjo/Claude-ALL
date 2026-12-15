@@ -411,16 +411,16 @@ Maximum 12 lines.
 
 ## Part 6: Projects — Claude on your documents
 
-### Lab 19 · Projects: Your AI guide, with a score
+### Lab 19 · Projects: Your AI guide
 *25 minutes*
 
-Topic: **a course you take**, **a library's docs**, **your city** or **a hobby**
+Topic: **your course**, **your city** or **a hobby**
 
 1. claude.ai → **Projects** → new Project
 2. **Instructions**: "Answer only from the files. If you don't know, say so."
-3. Upload 2–3 short files (or write them with Claude)
-4. **Swap laptops:** your neighbour asks 5 questions, one a **trap**
-5. Score: ✅ correct · 🤷 "I don't know" · ❌ made up
+3. Upload 2–3 short files
+4. **Swap laptops.** Ask 5 questions, one is a **trap**
+5. Score: ✅ right · 🤷 I don't know · ❌ made up
 6. Change **one** instruction. Same 5 questions. Better?
 
 
